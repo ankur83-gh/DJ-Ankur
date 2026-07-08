@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Ankur — Bringing the Beat to Mexico City & Beyond</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .bg-gradient{ }
+
+  .hero{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 5%;
+  }
+  .hero-eyebrow{
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    font-size:.75rem;
+    color:var(--pink);
+    margin-bottom:1.2rem;
+    opacity:.9;
+  }
+  .neon-title{
+    font-size:clamp(3rem, 12vw, 8rem);
+    font-weight:800;
+    letter-spacing:.03em;
+    margin:0;
+    color:#fff;
+    text-shadow:
+      0 0 8px #fff,
+      0 0 20px var(--purple),
+      0 0 40px var(--purple),
+      0 0 70px var(--pink),
+      0 0 100px var(--pink);
+    animation: flicker 4s infinite alternate;
+  }
+  @keyframes flicker{
+    0%,18%,22%,25%,53%,57%,100%{
+      text-shadow:
+        0 0 8px #fff,
+        0 0 20px var(--purple),
+        0 0 40px var(--purple),
+        0 0 70px var(--pink),
+        0 0 100px var(--pink);
+    }
+    20%,24%,55%{
+      text-shadow:
+        0 0 3px #fff,
+        0 0 8px var(--purple),
+        0 0 16px var(--purple);
+    }
+  }
+  .tagline{
+    margin:1.4rem 0 2.4rem;
+    font-size:clamp(1.05rem, 2.2vw, 1.4rem);
+    color:var(--muted);
+    max-width:640px;
+    font-weight:400;
+  }
+  .hero-visual{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .pulse-ring{
+    position:absolute;
+    top:50%; left:50%;
+    width:60vmax; height:60vmax;
+    border:1px solid rgba(139,92,246,.25);
+    border-radius:50%;
+    transform:translate(-50%,-50%) scale(.6);
+    animation:pulse 6s ease-out infinite;
+  }
+  .pulse-ring.delay{ animation-delay:2s; border-color:rgba(236,72,153,.2); }
+  .pulse-ring.delay2{ animation-delay:4s; }
+  @keyframes pulse{
+    0%{ transform:translate(-50%,-50%) scale(.4); opacity:.9; }
+    100%{ transform:translate(-50%,-50%) scale(1.1); opacity:0; }
+  }
+
+  /* ---------- gigs section ---------- */
+  .gigs{
+    padding:4rem 5% 3rem;
+  }
+  .section-heading{
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    font-weight:700;
+    margin-bottom:.4rem;
+    background:linear-gradient(90deg,var(--purple),var(--pink));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    display:inline-block;
+  }
+  .section-sub{
+    color:var(--muted);
+    margin-bottom:2rem;
+    font-size:.95rem;
+  }
+  .gig-scroll{
+    display:flex;
+    gap:1.4rem;
+    overflow-x:auto;
+    padding:.5rem .2rem 1.6rem;
+    scroll-snap-type:x mandatory;
+  }
+  .gig-card{
+    scroll-snap-align:start;
+    flex:0 0 auto;
+    width:270px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1.6rem 1.4rem;
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .gig-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, rgba(139,92,246,.12), rgba(236,72,153,.12));
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  @media (hover:hover) and (pointer:fine){
+    .gig-card:hover{
+      transform:translateY(-8px) scale(1.03);
+      border-color:rgba(236,72,153,.6);
+      box-shadow:0 18px 45px rgba(139,92,246,.3), 0 0 45px rgba(236,72,153,.4);
+    }
+    .gig-card:hover::before{ opacity:1; }
+  }
+  .gig-card.touch-active{
+    transform:translateY(-6px) scale(1.03);
+    border-color:rgba(236,72,153,.6);
+    box-shadow:0 18px 45px rgba(139,92,246,.3), 0 0 45px rgba(236,72,153,.4);
+  }
+  .gig-card.touch-active::before{ opacity:1; }
+  .gig-date{
+    font-size:.8rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--pink);
+    font-weight:600;
+    position:relative;
+  }
+  .gig-venue{
+    font-size:1.25rem;
+    font-weight:700;
+    margin:.5rem 0 .3rem;
+    position:relative;
+  }
+  .gig-type{
+    display:inline-block;
+    font-size:.75rem;
+    padding:.3rem .8rem;
+    border-radius:20px;
+    background:rgba(139,92,246,.15);
+    border:1px solid rgba(139,92,246,.4);
+    color:#d9caff;
+    position:relative;
+  }
+
+  @media (max-width:600px){
+    .gig-card{ width:230px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader">
+  <div class="loader-logo">DJ ANKUR</div>
+  <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+</div>
+<div class="bg-gradient"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">DJ ANKUR</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="mixes.html">Mixes</a></li>
+    <li><a href="booking.html">Book</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero">
+  <div class="hero-visual">
+    <div class="pulse-ring"></div>
+    <div class="pulse-ring delay"></div>
+    <div class="pulse-ring delay2"></div>
+  </div>
+  <p class="hero-eyebrow">Live · Electronic · Unforgettable</p>
+  <h1 class="neon-title">DJ ANKUR</h1>
+  <p class="tagline">Bringing the Beat to Mexico City &amp; Beyond.</p>
+  <a href="booking.html" class="btn-neon">Book Now</a>
+</section>
+
+<section class="gigs">
+  <h2 class="section-heading reveal">Upcoming Gigs</h2>
+  <p class="section-sub reveal">Catch the next set — scroll to see what's coming up.</p>
+  <div class="gig-scroll" data-stagger>
+    <div class="gig-card reveal">
+      <div class="gig-date">Jul 19, 2026</div>
+      <div class="gig-venue">Fiesta Rooftop, CDMX</div>
+      <span class="gig-type">Club Night</span>
+    </div>
+    <div class="gig-card reveal">
+      <div class="gig-date">Jul 26, 2026</div>
+      <div class="gig-venue">Hacienda Los Morales</div>
+      <span class="gig-type">Wedding</span>
+    </div>
+    <div class="gig-card reveal">
+      <div class="gig-date">Aug 02, 2026</div>
+      <div class="gig-venue">Grupo Salinas HQ</div>
+      <span class="gig-type">Corporate</span>
+    </div>
+    <div class="gig-card reveal">
+      <div class="gig-date">Aug 09, 2026</div>
+      <div class="gig-venue">Casa Privada, Polanco</div>
+      <span class="gig-type">Private Party</span>
+    </div>
+    <div class="gig-card reveal">
+      <div class="gig-date">Aug 16, 2026</div>
+      <div class="gig-venue">Kaluz Club, Condesa</div>
+      <span class="gig-type">Club Night</span>
+    </div>
+    <div class="gig-card reveal">
+      <div class="gig-date">Aug 23, 2026</div>
+      <div class="gig-venue">Terraza Marquis Reforma</div>
+      <span class="gig-type">Corporate</span>
+    </div>
+    <div class="gig-card reveal">
+      <div class="gig-date">Aug 30, 2026</div>
+      <div class="gig-venue">Villa Toscana, Guadalajara</div>
+      <span class="gig-type">Wedding</span>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-social">
+    <a href="#" target="_blank" rel="noopener" aria-label="SoundCloud">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17h9.5a3 3 0 0 0 0-6 5 5 0 0 0-9.6-1.7A3.2 3.2 0 0 0 5 12.5V17z"/><path d="M3.5 13v4"/><path d="M5.5 11.5v5.5"/></svg>
+    </a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Spotify">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 15.2c3-1 6.7-.7 9.3.9"/><path d="M6.5 12c3.4-1.2 7.7-.9 10.7 1"/><path d="M6 8.7c3.8-1.4 9-1 12.3 1.1"/></svg>
+    </a>
+    <a href="#" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+    </a>
+    <a href="#" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </div>
+  <a class="footer-email" href="mailto:booking@djankur.com">booking@djankur.com</a>
+  <p class="footer-copy">&copy; 2026 DJ Ankur. Bringing the Beat to <span>Mexico City &amp; Beyond</span>.</p>
+</footer>
+
+<script src="nav.js"></script>
+<script>
+document.querySelectorAll('.gig-card').forEach(card => {
+  card.addEventListener('touchstart', () => card.classList.add('touch-active'), { passive: true });
+  card.addEventListener('touchend', () => setTimeout(() => card.classList.remove('touch-active'), 150));
+  card.addEventListener('touchcancel', () => card.classList.remove('touch-active'));
+});
+</script>
+</body>
+</html>
